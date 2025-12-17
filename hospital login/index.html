@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Portal - Login</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #e0f2fe 0%, #bfdbfe 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            --form-width: 380px;
+            --login-box-color: #ffffff;
+            --input-color: #f0f9ff;
+            --button-color: #3b82f6;
+            --footer-color: #64748b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--login-box-color);
+            border-radius: 24px;
+            width: calc(var(--form-width) + 1px);
+            min-height: 520px;
+            z-index: 8;
+            box-shadow:
+                0 4px 8px rgba(59, 130, 246, 0.1),
+                0 8px 16px rgba(59, 130, 246, 0.1),
+                0 0 8px rgba(59, 130, 246, 0.05),
+                0 0 16px rgba(59, 130, 246, 0.05);
+        }
+
+        .container::before {
+            content: "";
+            position: absolute;
+            inset: -50px;
+            z-index: -2;
+            background: conic-gradient(
+                from 45deg,
+                transparent 75%,
+                #3b82f6,
+                transparent 100%
+            );
+            animation: spin 4s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .login-box {
+            background: var(--login-box-color);
+            border-radius: 24px;
+            padding: 35px 28px;
+            width: var(--form-width);
+            min-height: 520px;
+            position: absolute;
+            z-index: 10;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow:
+                inset 0 40px 60px -8px rgba(59, 130, 246, 0.08),
+                inset 4px 0 12px -6px rgba(59, 130, 246, 0.08),
+                inset 0 0 12px -4px rgba(59, 130, 246, 0.08);
+            display: flex;
+            align-items: center;
+        }
+
+        .form {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .logo {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(
+                135deg,
+                #3b82f6,
+                #1e40af
+            );
+            box-shadow:
+                8px 8px 16px rgba(59, 130, 246, 0.2),
+                -8px -8px 16px rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            border: 2px solid #3b82f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo::before {
+            content: "";
+            position: absolute;
+            bottom: 10px;
+            width: 50%;
+            height: 20%;
+            border-top-left-radius: 40px;
+            border-top-right-radius: 40px;
+            border-bottom-right-radius: 20px;
+            border-bottom-left-radius: 20px;
+            border: 2.5px solid #fff;
+        }
+
+        .logo::after {
+            content: "";
+            position: absolute;
+            top: 10px;
+            width: 30%;
+            height: 30%;
+            border-radius: 50%;
+            border: 2.5px solid #fff;
+        }
+
+        .user {
+            position: absolute;
+            height: 50px;
+            color: #fff;
+        }
+
+        .header {
+            width: 100%;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            padding: 8px 6px;
+            color: #1e40af;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #e0f2fe;
+            border-radius: 12px;
+            background: var(--input-color);
+            color: #1e293b;
+            outline: none;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .input:focus {
+            border: 2px solid #3b82f6;
+        }
+
+        .button {
+            width: 100%;
+            height: 42px;
+            border: none;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            background: var(--button-color);
+            color: white;
+            transition: 0.3s;
+            box-shadow:
+                0px 3px 6px rgba(59, 130, 246, 0.3),
+                0px 2px 4px rgba(59, 130, 246, 0.2);
+        }
+
+        .sign-in {
+            margin-top: 8px;
+        }
+
+        .google-sign-in {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .button:hover {
+            background: #2563eb;
+            box-shadow:
+                0px 4px 8px rgba(59, 130, 246, 0.4),
+                0px 2px 6px rgba(59, 130, 246, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .icon {
+            height: 16px;
+        }
+
+        .footer {
+            width: 100%;
+            text-align: center;
+            color: var(--footer-color);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .footer .link {
+            position: relative;
+            color: #3b82f6;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer .link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0;
+            border-radius: 6px;
+            height: 1px;
+            background: currentColor;
+            transition: width 0.3s ease;
+        }
+
+        .footer .link:hover {
+            color: #1e40af;
+        }
+
+        .footer .link:hover::after {
+            width: 100%;
+        }
+
+        #signupForm {
+            display: none;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .form-row .input {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="login-box">
+            <!-- Login Form -->
+            <form class="form" id="loginForm">
+                <div class="logo">
+                    <svg class="user" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </div>
+                <div class="header">Hospital Portal</div>
+                <input class="input" type="email" placeholder="Email" required />
+                <input class="input" type="password" placeholder="Password" required />
+                <button class="button sign-in" type="submit">Sign In</button>
+                <button class="button google-sign-in" type="button">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+                        <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"></path>
+                        <path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"></path>
+                        <path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"></path>
+                        <path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"></path>
+                    </svg>
+                    Sign in with Google
+                </button>
+                <div class="footer">
+                    Don't have an account? <a class="link" href="#" onclick="toggleForms(); return false;">Sign up</a>
+                </div>
+            </form>
+
+            <!-- Sign Up Form -->
+            <form class="form" id="signupForm">
+                <div class="logo">
+                    <svg class="user" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </div>
+                <div class="header">Create Account</div>
+                <div class="form-row">
+                    <input class="input" type="text" placeholder="First Name" required />
+                    <input class="input" type="text" placeholder="Last Name" required />
+                </div>
+                <input class="input" type="email" placeholder="Email" required />
+                <input class="input" type="password" placeholder="Password" required />
+                <input class="input" type="password" placeholder="Confirm Password" required />
+                <button class="button sign-in" type="submit">Sign Up</button>
+                <button class="button google-sign-in" type="button">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+                        <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"></path>
+                        <path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"></path>
+                        <path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"></path>
+                        <path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"></path>
+                    </svg>
+                    Sign up with Google
+                </button>
+                <div class="footer">
+                    Already have an account? <a class="link" href="#" onclick="toggleForms(); return false;">Sign in</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function toggleForms() {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            
+            if (loginForm.style.display === 'none') {
+                loginForm.style.display = 'flex';
+                signupForm.style.display = 'none';
+            } else {
+                loginForm.style.display = 'none';
+                signupForm.style.display = 'flex';
+            }
+        }
+    </script>
+</body>
+</html>
